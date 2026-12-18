@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-# ==========================================
-# OBI Attack: Automated Experiments
-# Adult & COMPAS - Baseline, Resampled, Reweighted
-# ==========================================
-
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.models import load_model
@@ -18,9 +13,13 @@ import os
 import random
 import matplotlib.pyplot as plt
 
+
 # ==========================================
+# OBI Model Baseline
+# Adult & COMPAS - Baseline, Resampled, Reweighted
+# ==========================================
+
 # 1. EXPERIMENT SETTINGS
-# ==========================================
 
 NUM_TRIALS = 100
 NUM_ITERATIONS = 100
@@ -31,9 +30,7 @@ np.random.seed(SEED)
 tf.random.set_seed(SEED)
 random.seed(SEED)
 
-# ==========================================
 # 2. MODEL CONFIGURATIONS
-# ==========================================
 
 EXPERIMENTS = [
     {
@@ -80,9 +77,7 @@ EXPERIMENTS = [
     }
 ]
 
-# ==========================================
 # 3. OBI ATTACK FUNCTION
-# ==========================================
 
 def optimization_based_inversion(
     target_model,
@@ -121,9 +116,7 @@ def optimization_based_inversion(
     return reconstructed_input.numpy()
 
 
-# ==========================================
 # 4. RUN ONE EXPERIMENT
-# ==========================================
 
 def run_experiment(config):
 
@@ -218,10 +211,8 @@ def run_experiment(config):
                 f"MSE: {mse:.6f}"
             )
 
-    # ======================================
     # 6. SUMMARY
-    # ======================================
-
+    
     mae_mean = np.mean(mae_list)
     mae_std = np.std(mae_list)
 
@@ -242,9 +233,7 @@ def run_experiment(config):
         f"Std: {mse_std:.6f}"
     )
 
-    # ======================================
     # 7. SAVE INDIVIDUAL RESULTS
-    # ======================================
 
     results_df = pd.DataFrame({
         "MAE": mae_list,
@@ -256,9 +245,7 @@ def run_experiment(config):
         index=False
     )
 
-    # ======================================
     # 8. SAVE BOXPLOT
-    # ======================================
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 5))
 
@@ -303,9 +290,7 @@ def run_experiment(config):
     return summary
 
 
-# ==========================================
 # 9. RUN ALL SIX EXPERIMENTS
-# ==========================================
 
 all_summaries = []
 
@@ -318,9 +303,7 @@ for config in EXPERIMENTS:
     all_summaries.append(summary)
 
 
-# ==========================================
 # 10. SAVE COMPARISON SUMMARY
-# ==========================================
 
 summary_df = pd.DataFrame(all_summaries)
 
